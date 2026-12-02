@@ -58,7 +58,7 @@ exports.loginDocGia = async (req, res) => {
 exports.registerNhanVien = async (req, res) => {
     try {
       const { MSNV, HoTenNV, Password, ChucVu, DiaChi, SoDienThoai } = req.body;
-      const existingNV = await NhanVien.findOne({ MSVN });
+      const existingNV = await NhanVien.findOne({ MSNV });
       if (existingNV) {
         return res.status(400).json({ message: 'Mã số nhân viên đã tồn tại!'});
       }

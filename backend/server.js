@@ -12,7 +12,7 @@ const app = express();
 connectDB();
 
 app.use(cors());
-app.use(express.json);
+app.use(express.json());
 
 app.use('/api/auth', authRouter);
 app.use('/api/nxb', nxbRouter);
