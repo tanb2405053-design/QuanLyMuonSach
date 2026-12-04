@@ -6,7 +6,7 @@ const verifyToken = (req, res, next) => {
     return res.status(401).json({ message: 'Bạn chưa đăng nhập (Thiếu Token)!' });
   };
 
-  const token = authHeader.slipt(' ')[1];
+const token = authHeader.split(' ')[1];
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decoded;
@@ -16,7 +16,7 @@ const verifyToken = (req, res, next) => {
   };
 };
 
-const isAdmin = (req, res, nesxt) => {
+const isAdmin = (req, res, next) => {
   verifyToken(req, res, () => {
     if (req.user.role === 'nhanvien') {
       next();
