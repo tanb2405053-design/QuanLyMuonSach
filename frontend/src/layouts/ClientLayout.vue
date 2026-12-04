@@ -52,14 +52,49 @@
       </div>
     </nav>
 
-    <!-- Nội dung chính -->
     <main class="container my-4 flex-grow-1">
       <router-view />
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-white border-top py-3 text-center text-muted small">
-      Hệ thống Quản lý Mượn Sách — MEVN Stack Project
+    <footer class="bg-dark text-light pt-4 pb-3 mt-auto">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <h6 class="fw-bold text-uppercase text-warning mb-2">
+              <i class="bi bi-book-half me-2"></i>Thư Viện Trực Tuyến
+            </h6>
+            <p class="small text-secondary mb-0">
+              Hệ thống tra cứu và đăng ký mượn sách trực tuyến nhanh chóng, tiện lợi dành cho độc giả và cán bộ thư viện.
+            </p>
+          </div>
+          <div class="col-md-3">
+            <h6 class="fw-bold text-uppercase mb-2">Liên kết nhanh</h6>
+            <ul class="list-unstyled small mb-0">
+              <li class="mb-1">
+                <router-link to="/" class="text-secondary text-decoration-none">Danh mục Sách</router-link>
+              </li>
+              <li class="mb-1" v-if="isLoggedIn">
+                <router-link to="/lich-su-muon" class="text-secondary text-decoration-none">Lịch sử mượn sách</router-link>
+              </li>
+              <li v-if="!isLoggedIn">
+                <router-link to="/login" class="text-secondary text-decoration-none">Đăng nhập / Đăng ký</router-link>
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h6 class="fw-bold text-uppercase mb-2">Liên hệ & Hỗ trợ</h6>
+            <ul class="list-unstyled small text-secondary mb-0">
+              <li class="mb-1"><i class="bi bi-geo-alt me-2"></i>Khu II, Đường 3/2, Ninh Kiều, Cần Thơ</li>
+              <li class="mb-1"><i class="bi bi-telephone me-2"></i>(0292) 3832 663</li>
+              <li><i class="bi bi-clock me-2"></i>Thứ 2 – Thứ 7: 07:30 – 17:00</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="border-secondary my-3" />
+        <div class="text-center small text-secondary">
+          &copy; 2026 Hệ thống Quản lý Mượn Sách — Phát triển bởi <strong>Huỳnh Thanh Tân</strong>
+        </div>
+      </div>
     </footer>
   </div>
 </template>
