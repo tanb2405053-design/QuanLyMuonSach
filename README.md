@@ -35,62 +35,69 @@
 
 ## 🗂️ Cấu trúc thư mục dự án
 
-text
-QuanLyMuonSach/
-├── backend/ # Mã nguồn RESTful API (Node.js + Express)
-│ ├── config/ # Cấu hình kết nối MongoDB
-│ ├── controllers/ # Xử lý logic nghiệp vụ
-│ ├── middlewares/ # Xác thực JWT & kiểm tra quyền Admin
-│ ├── models/ # Định nghĩa Mongoose Schema (Sach, NhaXuatBan, DocGia, NhanVien, TheoDoiMuonSach)
-│ ├── routes/ # Định tuyến API
-│ └── server.js # File khởi chạy server Backend
-├── frontend/ # Mã nguồn giao diện người dùng (Vue.js 3 + Vite)
-│ └── src/
-│ ├── layouts/ # Khung giao diện ClientLayout & AdminLayout
-│ ├── router/ # Cấu hình điều hướng & bảo vệ route
-│ ├── services/ # Cấu hình Axios interceptor gắn Token
-│ └── views/ # Các trang giao diện Độc giả và Quản trị
-├── .gitignore
-└── README.md
+    QuanLyMuonSach/
+    ├── backend/                  # Mã nguồn RESTful API (Node.js + Express)
+    │   ├── config/               # Cấu hình kết nối MongoDB
+    │   ├── controllers/          # Xử lý logic nghiệp vụ
+    │   ├── middlewares/          # Xác thực JWT & kiểm tra quyền Admin
+    │   ├── models/               # Định nghĩa Mongoose Schema (Sach, NhaXuatBan, DocGia, NhanVien, TheoDoiMuonSach)
+    │   ├── routes/               # Định tuyến API
+    │   └── server.js             # File khởi chạy server Backend
+    ├── frontend/                 # Mã nguồn giao diện người dùng (Vue.js 3 + Vite)
+    │   └── src/
+    │       ├── layouts/          # Khung giao diện ClientLayout & AdminLayout
+    │       ├── router/           # Cấu hình điều hướng & bảo vệ route
+    │       ├── services/         # Cấu hình Axios interceptor gắn Token
+    │       └── views/            # Các trang giao diện Độc giả và Quản trị
+    ├── .gitignore
+    └── README.md
 
-⚙️ Hướng dẫn cài đặt và chạy dự án
-Yêu cầu môi trường
-Node.js (phiên bản v18 trở lên)
+---
 
-MongoDB (MongoDB Community Server cục bộ hoặc MongoDB Atlas)
+## ⚙️ Hướng dẫn cài đặt và chạy dự án
 
-Bước 1: Clone repository
+### Yêu cầu môi trường
 
-git clone [https://github.com/tanb2405053-design/QuanLyMuonSach.git](https://github.com/tanb2405053-design/QuanLyMuonSach.git)
-cd QuanLyMuonSach
+- [Node.js](https://nodejs.org/) (phiên bản v18 trở lên)
+- [MongoDB](https://www.mongodb.com/) (MongoDB Community Server cục bộ hoặc MongoDB Atlas)
 
-Bước 2: Cài đặt và khởi chạy Backend
-cd backend
-npm install
+### Bước 1: Clone repository
 
-Tạo tệp .env bên trong thư mục backend/ với nội dung mẫu sau:
+    git clone https://github.com/tanb2405053-design/QuanLyMuonSach.git
+    cd QuanLyMuonSach
 
-PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/quanlymuonsach
-JWT_SECRET=chuoi_bi_mat_jwt_cua_ban
+### Bước 2: Cài đặt và khởi chạy Backend
+
+    cd backend
+    npm install
+
+Tạo tệp `.env` bên trong thư mục `backend/` với nội dung mẫu sau:
+
+    PORT=5000
+    MONGO_URI=mongodb://127.0.0.1:27017/quanlymuonsach
+    JWT_SECRET=chuoi_bi_mat_jwt_cua_ban
 
 Khởi chạy server Backend:
-npm start
 
-Bước 3: Cài đặt và khởi chạy Frontend
+    npm start
 
-Mở một cửa sổ Terminal mới tại thư mục gốc QuanLyMuonSach:
-cd frontend
-npm install
-npm run dev
+> Server Backend sẽ hoạt động tại địa chỉ: `http://localhost:5000`
 
-Giao diện Website sẽ mở tại địa chỉ: http://localhost:5173
+### Bước 3: Cài đặt và khởi chạy Frontend
 
-🔑 Tài khoản kiểm thử (Mẫu)
-Tài khoản Nhân viên / Admin:
+Mở một cửa sổ Terminal mới tại thư mục gốc `QuanLyMuonSach`:
 
-MSNV: NV001 (cập nhật lại đúng mã nhân viên bạn đã tạo trong CSDL)
+    cd frontend
+    npm install
+    npm run dev
 
-Mật khẩu: 123456 (cập nhật lại đúng mật khẩu của bạn)
+> Giao diện Website sẽ mở tại địa chỉ: `http://localhost:5173`
 
-Tài khoản Độc giả: Có thể đăng ký trực tiếp tại nút Đăng ký Độc giả trên thanh điều hướng trang chủ.
+---
+
+## 🔑 Tài khoản kiểm thử (Mẫu)
+
+- **Tài khoản Nhân viên / Admin:**
+  - **MSNV:** `NV001` _(cập nhật lại đúng mã nhân viên bạn đã tạo trong CSDL)_
+  - **Mật khẩu:** `123456` _(cập nhật lại đúng mật khẩu của bạn)_
+- **Tài khoản Độc giả:** Có thể đăng
